@@ -1,24 +1,47 @@
 using Unity.Entities;
 using Unity.Mathematics;
 
-// Данные самого излучателя
+public enum EmitterMode : byte
+{
+    Omni = 0,   
+    Cone = 1,   
+    Beam = 2    
+}
+
 public struct ParticleEmitterData : IComponentData
 {
     public Entity ParticlePrefab;
-    public float SpawnRate;        // Частиц в секунду
-    public float Timer;            // Внутренний таймер
+    public EmitterMode Mode;
+
+    public float SpawnRate;       
+    public float Timer;          
+
     public float MinSpeed;
     public float MaxSpeed;
     public float Scale;
-    public float SpreadAngle;      // Угол разброса в радианах
+
+    public float SpreadAngle;     
+    public float BeamHalfAngle;   
+
     public float MinParticleLifetime;
     public float MaxParticleLifetime;
     public uint RandomSeed;
+
+    public int MaxSpawnsPerFrame;
+
+    
+    public int TotalSpawned;
 }
 
-// Время жизни и параметры масштабирования конкретной частицы
 public struct ParticleLifetime : IComponentData
 {
     public float RemainingTime;
     public float TotalTime;
+}
+
+public struct ChargedParticle : IComponentData
+{
+    public float Charge;
+    public float Energy;
+    public float CurrentEnergy;
 }
