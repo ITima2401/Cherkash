@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 602340122368110059}
   - component: {fileID: 9173947971279809938}
   - component: {fileID: 6307711792198555995}
+  - component: {fileID: 4318550720848688484}
   m_Layer: 0
   m_Name: ModeratorZone
   m_TagString: Untagged
@@ -126,3 +127,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModeratorZoneAuthoring
   Drag: 1.76
+--- !u!114 &4318550720848688484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3264736376568941433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21e346b4778062748ac23202e8eaeaa6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableAuthoring
+  Type: 3

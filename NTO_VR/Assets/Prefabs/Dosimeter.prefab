@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2101081680725293002}
   - component: {fileID: 8975641169584345449}
   - component: {fileID: 7014058474660725378}
+  - component: {fileID: 7441226609874033066}
   m_Layer: 0
   m_Name: Dosimeter
   m_TagString: Untagged
@@ -127,3 +128,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DosimeterAuthoring
   MaxDose: 100
   DosePerEnergy: 1
+--- !u!114 &7441226609874033066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1248268232002226634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21e346b4778062748ac23202e8eaeaa6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableAuthoring
+  Type: 4

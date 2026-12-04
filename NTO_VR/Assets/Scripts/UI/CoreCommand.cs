@@ -9,6 +9,7 @@ public enum CoreCommandType : byte
     Restart,
     LoadScene,
     UpdateEmitter,
+    RotateObject,
     // Ниже — день 2 часть 2 (selection/drag). Пока не обрабатываются.
     MoveObject,
     SetMagneticStrength,

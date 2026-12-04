@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 295354235512420236}
   - component: {fileID: 6557090234027848652}
   - component: {fileID: 7009404850020073633}
+  - component: {fileID: 9022801668204663543}
   m_Layer: 0
   m_Name: AttenuatingBarrier
   m_TagString: Untagged
@@ -130,3 +131,16 @@ MonoBehaviour:
   AutoCalculateThickness: 1
   UnitsToCentimeters: 10
   ManualThickness: 4.04
+--- !u!114 &9022801668204663543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8323075732585386166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21e346b4778062748ac23202e8eaeaa6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableAuthoring
+  Type: 1

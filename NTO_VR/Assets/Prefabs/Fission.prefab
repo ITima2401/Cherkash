@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8289075774906612449}
   - component: {fileID: 1211803773617079179}
   - component: {fileID: 2405313934296780600}
+  - component: {fileID: -5586551860863279831}
   m_Layer: 0
   m_Name: Fission
   m_TagString: Untagged
@@ -137,3 +138,16 @@ MonoBehaviour:
   SecondaryScale: 0.2
   MaxSpawnsPerFrame: 220
   SecondarySpawnRadius: 1
+--- !u!114 &-5586551860863279831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4053140501276187864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21e346b4778062748ac23202e8eaeaa6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableAuthoring
+  Type: 6
