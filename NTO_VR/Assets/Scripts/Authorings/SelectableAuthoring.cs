@@ -1,6 +1,5 @@
 using Unity.Entities;
 using UnityEngine;
-
 public enum SelectableType : byte
 {
     Other = 0,
@@ -9,9 +8,10 @@ public enum SelectableType : byte
     Moderator = 3,
     Dosimeter = 4,
     Mirror = 5,
-    Fissionable = 6
+    Fissionable = 6,
+    OpaqueBarrier = 7,
+    AttenuatingBarrier = 8
 }
-
 public struct SelectableObject : IComponentData
 {
     public SelectableType Type;

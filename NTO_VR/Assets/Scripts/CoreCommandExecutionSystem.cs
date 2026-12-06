@@ -34,6 +34,47 @@ public partial class CoreCommandExecutionSystem : SystemBase
         {
             switch (cmd.Type)
             {
+                case CoreCommandType.SpawnEntity:
+                    SpawnObject(cmd);
+                    break;
+
+                case CoreCommandType.DeleteEntity:
+                    if (cmd.Target != Entity.Null && EntityManager.Exists(cmd.Target))
+                    {
+                        EntityManager.DestroyEntity(cmd.Target);
+                    }
+                    break;
+                case CoreCommandType.SetDosimeterMaxDose:
+                    if (cmd.Target != Entity.Null && EntityManager.HasComponent<Dosimeter>(cmd.Target))
+                    {
+                        var dos = EntityManager.GetComponentData<Dosimeter>(cmd.Target);
+                        dos.MaxDose = cmd.ValueA;
+                        EntityManager.SetComponentData(cmd.Target, dos);
+                    }
+                    break;
+
+                case CoreCommandType.SetFissionableThresholdDose:
+                    if (cmd.Target != Entity.Null && EntityManager.HasComponent<Fissionable>(cmd.Target))
+                    {
+                        var fis = EntityManager.GetComponentData<Fissionable>(cmd.Target);
+                        fis.ThresholdDose = cmd.ValueA;
+                        EntityManager.SetComponentData(cmd.Target, fis);
+                    }
+                    break;
+
+                case CoreCommandType.UpdateFissionableParams:
+                    if (cmd.Target != Entity.Null && EntityManager.HasComponent<Fissionable>(cmd.Target))
+                    {
+                        var fis = EntityManager.GetComponentData<Fissionable>(cmd.Target);
+
+                        // Обновляем только те параметры, которые есть в UI
+                        fis.SecondarySpawnRate = cmd.Vector.x;
+                        fis.MinSecondarySpeed = cmd.Vector.y;
+                        fis.MaxSecondarySpeed = cmd.Vector.z;
+
+                        EntityManager.SetComponentData(cmd.Target, fis);
+                    }
+                    break;
                 case CoreCommandType.RotateObject:
                     if (cmd.Target != Entity.Null && EntityManager.HasComponent<Unity.Transforms.LocalTransform>(cmd.Target))
                     {
@@ -136,7 +177,42 @@ public partial class CoreCommandExecutionSystem : SystemBase
 
         EntityManager.SetComponentData(settingsEntity, settings);
     }
+    private void SpawnObject(in CoreCommand cmd)
+    {
+        // Ищем компонент с префабами в мире
+        if (!SystemAPI.HasSingleton<SpawnablePrefabs>())
+        {
+            UnityEngine.Debug.LogWarning("SpawnablePrefabs не найден на сцене! Добавь SpawnablePrefabsAuthoring.");
+            return;
+        }
 
+        var prefabs = SystemAPI.GetSingleton<SpawnablePrefabs>();
+        Entity prefabToSpawn = Entity.Null;
+
+        switch ((SelectableType)cmd.IntParam)
+        {
+            case SelectableType.Dosimeter: prefabToSpawn = prefabs.Dosimeter; break;
+            case SelectableType.OpaqueBarrier: prefabToSpawn = prefabs.OpaqueBarrier; break;
+            case SelectableType.AttenuatingBarrier: prefabToSpawn = prefabs.AttenuatingBarrier; break;
+            case SelectableType.Magnet: prefabToSpawn = prefabs.Magnet; break;
+            case SelectableType.Moderator: prefabToSpawn = prefabs.Moderator; break;
+            case SelectableType.Mirror: prefabToSpawn = prefabs.Mirror; break;
+            case SelectableType.Fissionable: prefabToSpawn = prefabs.Fissionable; break;
+        }
+
+        if (prefabToSpawn == Entity.Null) return;
+
+        // Создаем сущность
+        var newEntity = EntityManager.Instantiate(prefabToSpawn);
+
+        // Ставим её в нужную позицию
+        if (EntityManager.HasComponent<Unity.Transforms.LocalTransform>(newEntity))
+        {
+            var tr = EntityManager.GetComponentData<Unity.Transforms.LocalTransform>(newEntity);
+            tr.Position = cmd.Vector;
+            EntityManager.SetComponentData(newEntity, tr);
+        }
+    }
     private void ApplyTimeAndSimulationState(SimulationSettings settings)
     {
         bool isPaused = settings.Paused != 0;
