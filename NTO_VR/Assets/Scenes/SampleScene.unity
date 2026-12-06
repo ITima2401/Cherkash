@@ -3737,7 +3737,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MouseSelectionController
   MainCamera: {fileID: 288720264}
   InspectorPanel: {fileID: 1597570560}
-  SelectionOutlinePrefab: {fileID: 7123542701211954112, guid: bc3ff0aeb004d5649ad00bf2a7fe37d4, type: 3}
+  SelectionOutlinePrefab: {fileID: 0}
   ArenaMinXZ: {x: 0.2, y: -0.2}
   ArenaMaxXZ: {x: 6.4, y: 5.3}
   LockVerticalAxis: 1

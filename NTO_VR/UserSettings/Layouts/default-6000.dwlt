@@ -1669,11 +1669,7 @@ MonoBehaviour:
     - m_Data: 57430
     m_LastClickedID:
       m_Data: 57430
-    m_ExpandedIDs:
-    - m_Data: 0
-    - m_Data: 57180
-    - m_Data: 57182
-    - m_Data: 57184
+    m_ExpandedIDs: []
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1704,11 +1700,7 @@ MonoBehaviour:
     m_SelectedIDs: []
     m_LastClickedID:
       m_Data: 0
-    m_ExpandedIDs:
-    - m_Data: 0
-    - m_Data: 57180
-    - m_Data: 57182
-    - m_Data: 57184
+    m_ExpandedIDs: []
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
