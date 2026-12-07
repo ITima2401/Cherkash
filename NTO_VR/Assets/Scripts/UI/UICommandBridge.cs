@@ -1,7 +1,5 @@
 using Unity.Entities;
 
-// Единственный мост между Mono-UI и ECS. Без экземпляров,
-// без MonoBehaviour-связок. Если этот файл скомпилируется — UI может говорить с ядром.
 public static class UICommandBridge
 {
     public static void Issue(in CoreCommand cmd)

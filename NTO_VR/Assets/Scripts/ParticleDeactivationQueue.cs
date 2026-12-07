@@ -20,5 +20,5 @@ public partial class ParticleDeactivationQueue : SystemBase
         Queue.Dispose();
     }
 
-    protected override void OnUpdate() { /* пусто — работаем как контейнер */ }
+    protected override void OnUpdate() { }
 }

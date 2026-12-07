@@ -11,13 +11,11 @@ using Plane = UnityEngine.Plane;
 public class MouseSelectionController : MonoBehaviour
 {
     public Camera MainCamera;
-    public ObjectInspectorPanel InspectorPanel; // Панель свойств выбранного объекта
-    public GameObject SelectionOutlinePrefab;   // Префаб рамки/контура обводки (URP)
+    public ObjectInspectorPanel InspectorPanel; 
+    public GameObject SelectionOutlinePrefab;  
 
-    [Header("Ограничения перемещения (Границы арены)")]
     public Vector2 ArenaMinXZ = new Vector2(-15f, -15f);
     public Vector2 ArenaMaxXZ = new Vector2(15f, 15f);
-    [Tooltip("Если включено, объект двигается строго в горизонтальной плоскости (Y не меняется)")]
     public bool LockVerticalAxis = true;
 
     private MeshFilter _outlineMeshFilter;
@@ -42,7 +40,6 @@ public class MouseSelectionController : MonoBehaviour
 
     void Update()
     {
-        // Игнорируем клики по UI
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
 
@@ -77,8 +74,8 @@ public class MouseSelectionController : MonoBehaviour
         var filter = new CollisionFilter
         {
             BelongsTo = ~0u,
-            CollidesWith = ~(1u << 2), // Игнорируем слой IgnoreRaycast
-            GroupIndex = -1            // Игнорируем частицы
+            CollidesWith = ~(1u << 2), 
+            GroupIndex = -1            
         };
 
         Ray ray = MainCamera.ScreenPointToRay(Input.mousePosition);
@@ -100,7 +97,6 @@ public class MouseSelectionController : MonoBehaviour
                 Vector3 objPos = em.GetComponentData<LocalTransform>(hitEntity).Position;
                 _lockedY = objPos.y;
 
-                // Выбираем плоскость перетаскивания: горизонтальную (пол) или перпендикулярную камере
                 Vector3 planeNormal = LockVerticalAxis ? Vector3.up : -MainCamera.transform.forward;
                 _dragPlane = new Plane(planeNormal, objPos);
 
@@ -111,7 +107,6 @@ public class MouseSelectionController : MonoBehaviour
             }
         }
 
-        // Клик в пустоту — снимаем выделение
         Deselect();
     }
 
@@ -145,12 +140,10 @@ public class MouseSelectionController : MonoBehaviour
         Ray ray = MainCamera.ScreenPointToRay(Input.mousePosition);
         if (_dragPlane.Raycast(ray, out float enter))
         {
-            // Ограничиваем дистанцию луча при скользящих углах камеры, чтобы объект не улетал в горизонт
             if (enter > 150f) return;
 
             Vector3 targetPos = ray.GetPoint(enter) + _dragOffset;
 
-            // Жёстко ограничиваем координаты границами рабочей арены
             float clampedX = math.clamp(targetPos.x, ArenaMinXZ.x, ArenaMaxXZ.x);
             float clampedZ = math.clamp(targetPos.z, ArenaMinXZ.y, ArenaMaxXZ.y);
             float finalY = LockVerticalAxis ? _lockedY : targetPos.y;
@@ -211,7 +204,6 @@ public class MouseSelectionController : MonoBehaviour
         }
     }
 
-    // Визуализация границ перемещения в редакторе (Scene View)
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = new Color(0.2f, 0.8f, 1f, 0.6f);

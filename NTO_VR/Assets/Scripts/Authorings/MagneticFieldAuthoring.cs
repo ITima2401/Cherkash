@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class MagneticFieldAuthoring : MonoBehaviour
 {
-    [Tooltip("—ила прит€жени€ к центру (отрицательна€ Ч отталкивание)")]
     public float Strength = 50f;
 
     class Baker : Baker<MagneticFieldAuthoring>

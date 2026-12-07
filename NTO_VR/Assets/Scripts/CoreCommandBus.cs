@@ -8,8 +8,6 @@ public struct SimulationSettings : IComponentData
     public Hash128 CurrentSceneGuid;
 }
 
-// Живёт как SystemBase в World — переживает смену SubScene,
-// доступна из Mono через World.DefaultGameObjectInjectionWorld.
 public partial class CoreCommandBus : SystemBase
 {
     public NativeQueue<CoreCommand> Queue;
@@ -24,5 +22,5 @@ public partial class CoreCommandBus : SystemBase
         Queue.Dispose();
     }
 
-    protected override void OnUpdate() { /* пассивный контейнер */ }
+    protected override void OnUpdate() {}
 }

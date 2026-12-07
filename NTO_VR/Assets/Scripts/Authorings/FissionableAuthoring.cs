@@ -15,9 +15,6 @@ public class FissionableAuthoring : MonoBehaviour
     public float SecondaryScale = 0.2f;
     public int MaxSpawnsPerFrame = 16;
     [Header("Secondary spawn")]
-    [Tooltip("Радиус сферы, на которой появляются вторичные частицы. " +
-         "Должен быть больше габарита коллайдера fissionable, " +
-         "чтобы частицы не спавнились внутри него.")]
     public float SecondarySpawnRadius = 0.6f;
 
     class Baker : Baker<FissionableAuthoring>

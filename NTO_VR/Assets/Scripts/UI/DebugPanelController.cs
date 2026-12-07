@@ -5,14 +5,12 @@ using UnityEngine.UI;
 
 public class DebugPanelController : MonoBehaviour
 {
-    [Header("Text")]
     public TMP_Text FpsText;
     public TMP_Text CpuText;
     public TMP_Text GpuText;
     public TMP_Text ParticlesText;
     public TMP_Text ObjectsText;
 
-    [Header("Controls")]
     public Button PauseButton;
     public TMP_Text PauseLabel;
     public Slider SpeedSlider;
@@ -57,15 +55,12 @@ public class DebugPanelController : MonoBehaviour
 
     void Update()
     {
-        // FPS считаем всегда, даже в паузе — unscaledDeltaTime.
         _smoothedFps = Mathf.Lerp(_smoothedFps, 1f / Mathf.Max(0.0001f, Time.unscaledDeltaTime), 0.1f);
         FpsText.text = $"FPS: {_smoothedFps:F0}";
 
         if (Time.unscaledTime < _nextStatsAt) return;
         _nextStatsAt = Time.unscaledTime + 0.25f;
 
-        // В редакторе ProfilerRecorder даёт реальные числа.
-        // В билде без ENABLE_PROFILER может возвращать 0 — не баг.
         if (_mainThread.Valid) CpuText.text = $"CPU: {_mainThread.LastValue / 1_000_000f:F2} ms";
         if (_gpu.Valid) GpuText.text = $"GPU: {_gpu.LastValue / 1_000_000f:F2} ms";
 

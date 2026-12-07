@@ -4,12 +4,12 @@ using UnityEngine.UI;
 
 public class EmitterPanelController : MonoBehaviour
 {
-    public TMP_Dropdown ModeDropdown;      // Options: Omni / Cone / Beam (порядок важен!)
-    public Slider SpawnRateSlider;         // 0..200
+    public TMP_Dropdown ModeDropdown;      
+    public Slider SpawnRateSlider;         
     public TMP_Text SpawnRateLabel;
-    public Slider SpeedSlider;             // 1..30
+    public Slider SpeedSlider;             
     public TMP_Text SpeedLabel;
-    public Slider SpreadSlider;            // 0..180 (градусы, для Cone)
+    public Slider SpreadSlider;           
     public TMP_Text SpreadLabel;
     public Button ApplyButton;
 
@@ -35,7 +35,7 @@ public class EmitterPanelController : MonoBehaviour
         UICommandBridge.Issue(new CoreCommand
         {
             Type = CoreCommandType.UpdateEmitter,
-            IntParam = ModeDropdown.value,               // 0=Omni,1=Cone,2=Beam
+            IntParam = ModeDropdown.value,               
             Vector = new Unity.Mathematics.float3(
                 SpawnRateSlider.value,
                 speed * 0.8f,

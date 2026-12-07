@@ -79,7 +79,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 906cb5174cf3f0b41bccba2ac4334a34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FissionableAuthoring
-  ParticlePrefab: {fileID: 7518670024451589811, guid: f66a08a2a9ec2e94b8478faa5c611c62, type: 3}
+  ParticlePrefab: {fileID: 44297692228548761, guid: 8f23fb6ecad306c4bbb5cd513db6c58f, type: 3}
   ThresholdDose: 1
   SecondarySpawnRate: 37.64
   MinSecondarySpeed: 5

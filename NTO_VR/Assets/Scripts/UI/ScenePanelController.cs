@@ -1,14 +1,14 @@
+using System.Collections;
 using TMPro;
-using Unity.Entities;
 using Unity.Scenes;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ScenePanelController : MonoBehaviour
 {
-    public SubScene[] Scenes;           // перетащить 3 сабсцены в инспекторе
+    public SubScene[] Scenes;
     public Transform ButtonContainer;
-    public Button ButtonTemplate;       // неактивный префаб кнопки
+    public Button ButtonTemplate;
 
     void Start()
     {
@@ -30,7 +30,7 @@ public class ScenePanelController : MonoBehaviour
 
             var label = btn.GetComponentInChildren<TMP_Text>();
             if (label != null)
-                label.text = scene.SceneAsset != null ? scene.SceneAsset.name : $"Scene {i}";
+                label.text = scene.gameObject != null && scene.gameObject.scene.IsValid() ? scene.gameObject.scene.name : $"Scene {i}";
 
             var guid = scene.SceneGUID;
             btn.onClick.AddListener(() =>
@@ -41,6 +41,27 @@ public class ScenePanelController : MonoBehaviour
                     SceneGuid = guid,
                 });
             });
+        }
+
+        StartCoroutine(AdoptFirstScene());
+    }
+
+    private IEnumerator AdoptFirstScene()
+    {
+        yield return null;
+
+        if (Scenes == null) yield break;
+
+        for (int i = 0; i < Scenes.Length; i++)
+        {
+            if (Scenes[i] == null) continue;
+
+            UICommandBridge.Issue(new CoreCommand
+            {
+                Type = CoreCommandType.LoadScene,
+                SceneGuid = Scenes[i].SceneGUID,
+            });
+            yield break;
         }
     }
 }

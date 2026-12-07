@@ -29,7 +29,7 @@ public struct CoreCommand
     public float ValueA;
     public float ValueB;
     public float ValueC;
-    public float ValueD;   // добавлено для SecondarySpawnRadius и т.п.
+    public float ValueD;   
     public int IntParam;
     public Hash128 SceneGuid;
 }

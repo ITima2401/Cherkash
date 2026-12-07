@@ -4,36 +4,34 @@ using UnityEngine.UI;
 
 public class SpawnPanelController : MonoBehaviour
 {
-    [Header("Точка спавна (куда появляются объекты)")]
     public Transform SpawnPoint;
 
-    [Header("Кнопки спавна")]
     public Button SpawnDosimeterButton;
-    public Button SpawnBarrierButton;
-    public Button SpawnOpaqueBarrierButton;      // Новый
-    public Button SpawnAttenuatingBarrierButton; // Новый
+    public Button SpawnOpaqueBarrierButton;      
+    public Button SpawnAttenuatingBarrierButton;
     public Button SpawnMagnetButton;
     public Button SpawnModeratorButton;
     public Button SpawnMirrorButton;
     public Button SpawnFissionableButton;
+    public Button SpawnEmitterButton;
 
     void Start()
     {
         if (SpawnPoint == null)
         {
             var go = new GameObject("SpawnPoint");
-            go.transform.position = new Vector3(0, 2, 0); // По умолчанию спавним над центром
+            go.transform.position = new Vector3(0, 2, 0); 
             SpawnPoint = go.transform;
         }
 
         SetupButton(SpawnDosimeterButton, SelectableType.Dosimeter);
-        SetupButton(SpawnBarrierButton, SelectableType.Barrier);
-        SetupButton(SpawnOpaqueBarrierButton, SelectableType.OpaqueBarrier);           // Новый
-        SetupButton(SpawnAttenuatingBarrierButton, SelectableType.AttenuatingBarrier); // Новый
+        SetupButton(SpawnOpaqueBarrierButton, SelectableType.OpaqueBarrier);          
+        SetupButton(SpawnAttenuatingBarrierButton, SelectableType.AttenuatingBarrier);
         SetupButton(SpawnMagnetButton, SelectableType.Magnet);
         SetupButton(SpawnModeratorButton, SelectableType.Moderator);
         SetupButton(SpawnMirrorButton, SelectableType.Mirror);
         SetupButton(SpawnFissionableButton, SelectableType.Fissionable);
+        SetupButton(SpawnEmitterButton, SelectableType.Emitter);
     }
 
     private void SetupButton(Button btn, SelectableType type)
@@ -41,7 +39,6 @@ public class SpawnPanelController : MonoBehaviour
         if (btn == null) return;
         btn.onClick.AddListener(() =>
         {
-            // Добавляем случайное смещение, чтобы объекты не спавнились друг в друге
             Vector3 randomOffset = new Vector3(
                 Random.Range(-0.5f, 0.5f),
                 0,
@@ -52,8 +49,8 @@ public class SpawnPanelController : MonoBehaviour
             UICommandBridge.Issue(new CoreCommand
             {
                 Type = CoreCommandType.SpawnEntity,
-                IntParam = (int)type, // Передаем тип объекта
-                Vector = pos          // Передаем позицию
+                IntParam = (int)type, 
+                Vector = pos         
             });
         });
     }

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6021482788648054693
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7834574815900914070}
+  - component: {fileID: 8389223462068443301}
+  m_Layer: 0
+  m_Name: SpawnablePrefabs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7834574815900914070
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6021482788648054693}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8389223462068443301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6021482788648054693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2b67bfc0575283418b1db95ad603341, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnablePrefabsAuthoring
+  DosimeterPrefab: {fileID: 1248268232002226634, guid: fcbd1b3d7378ed34895243a023a76822, type: 3}
+  OpaqueBarrierPrefab: {fileID: 559561666026209603, guid: 968f2c88c01ff3e44a29b5abf8958ec1, type: 3}
+  AttenuatingBarrierPrefab: {fileID: 8323075732585386166, guid: 8e2fa403cf8195b478dc3f4bd289075b, type: 3}
+  MagnetPrefab: {fileID: 867036308634621814, guid: 2d375046f158b984e8139a2b1265783c, type: 3}
+  ModeratorPrefab: {fileID: 3264736376568941433, guid: 2e0ac253446ac7c49ab5080d474c43b9, type: 3}
+  MirrorPrefab: {fileID: 8339165035553648818, guid: 4fba31155b7bd8d409d465c8eba05eb8, type: 3}
+  FissionablePrefab: {fileID: 4053140501276187864, guid: 0980b0de7bb92d349bb524184e97f536, type: 3}
+  EmitterPrefab: {fileID: 4029905058948571665, guid: 45ec159b09bf4e04a9f797c30a1b33c0, type: 3}

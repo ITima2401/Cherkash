@@ -10,7 +10,8 @@ public enum SelectableType : byte
     Mirror = 5,
     Fissionable = 6,
     OpaqueBarrier = 7,
-    AttenuatingBarrier = 8
+    AttenuatingBarrier = 8,
+    Emitter = 9
 }
 public struct SelectableObject : IComponentData
 {

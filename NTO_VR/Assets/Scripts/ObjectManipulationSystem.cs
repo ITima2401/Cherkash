@@ -6,12 +6,7 @@ using Unity.Transforms;
 [UpdateAfter(typeof(CoreCommandExecutionSystem))]
 public partial class ObjectManipulationSystem : SystemBase
 {
-    protected override void OnUpdate()
-    {
-        // Note: если команды обрабатываются в CoreCommandExecutionSystem,
-        // лучше перенести эти case прямо в switch внутри CoreCommandExecutionSystem.OnUpdate(),
-        // чтобы не конкурировать за чтение одной очереди CoreCommandBus!
-    }
+    protected override void OnUpdate() {}
 
     public void ExecuteManipulationCommand(in CoreCommand cmd)
     {
@@ -60,7 +55,6 @@ public partial class ObjectManipulationSystem : SystemBase
                     tr.Scale = math.max(0.1f, cmd.ValueA);
                     EntityManager.SetComponentData(cmd.Target, tr);
 
-                    // Если это ослабляющий барьер, можно пропорционально обновить толщину
                     if (EntityManager.HasComponent<AttenuatingBarrier>(cmd.Target))
                     {
                         var bar = EntityManager.GetComponentData<AttenuatingBarrier>(cmd.Target);

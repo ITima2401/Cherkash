@@ -92,25 +92,26 @@ public struct RadiationCollisionJob : ICollisionEventsJob
 [UpdateAfter(typeof(PhysicsSystemGroup))]
 public partial class RadiationTriggerEventsSystem : SystemBase
 {
-    private NativeParallelHashSet<EntityPair> _activeNow;
-    private NativeParallelHashSet<EntityPair> _activePrev;
-
+    private NativeHashSet<EntityPair> _activeNow;
+    private NativeHashSet<EntityPair> _activePrev;
+    private NativeQueue<EntityPair> _triggerQueue;
     private ComponentLookup<ChargedParticle> _energyLookup;
     private ComponentLookup<ParticleActive> _activeParticleLookup;
     private ComponentLookup<ModeratorZone> _moderatorLookup;
     private ComponentLookup<MagneticField> _magnetLookup;
-    private ComponentLookup<AttenuatingBarrier> _attenuatingLookup; 
+    private ComponentLookup<AttenuatingBarrier> _attenuatingLookup;
 
     protected override void OnCreate()
     {
-        _activeNow = new NativeParallelHashSet<EntityPair>(512, Allocator.Persistent);
-        _activePrev = new NativeParallelHashSet<EntityPair>(512, Allocator.Persistent);
+        _activeNow = new NativeHashSet<EntityPair>(512, Allocator.Persistent);
+        _activePrev = new NativeHashSet<EntityPair>(512, Allocator.Persistent);
+        _triggerQueue = new NativeQueue<EntityPair>(Allocator.Persistent);
 
-        _energyLookup = GetComponentLookup<ChargedParticle>(false); 
+        _energyLookup = GetComponentLookup<ChargedParticle>(false);
         _activeParticleLookup = GetComponentLookup<ParticleActive>(true);
         _moderatorLookup = GetComponentLookup<ModeratorZone>(true);
         _magnetLookup = GetComponentLookup<MagneticField>(true);
-        _attenuatingLookup = GetComponentLookup<AttenuatingBarrier>(true); 
+        _attenuatingLookup = GetComponentLookup<AttenuatingBarrier>(true);
 
         RequireForUpdate<SimulationSingleton>();
     }
@@ -119,6 +120,7 @@ public partial class RadiationTriggerEventsSystem : SystemBase
     {
         _activeNow.Dispose();
         _activePrev.Dispose();
+        _triggerQueue.Dispose();
     }
 
     protected override void OnUpdate()
@@ -130,14 +132,21 @@ public partial class RadiationTriggerEventsSystem : SystemBase
         _attenuatingLookup.Update(this);
 
         _activeNow.Clear();
+        _triggerQueue.Clear();
+
         var collect = new CollectTriggersJob
         {
-            ActiveNow = _activeNow.AsParallelWriter(),
+            TriggerQueue = _triggerQueue.AsParallelWriter(),
             EnergyLookup = _energyLookup,
             ActiveParticleLookup = _activeParticleLookup,
         };
         Dependency = collect.Schedule(GetSingleton<SimulationSingleton>(), Dependency);
         Dependency.Complete();
+
+        while (_triggerQueue.TryDequeue(out var pair))
+        {
+            _activeNow.Add(pair);
+        }
 
         var queueSystem = World.GetOrCreateSystemManaged<ParticleDeactivationQueue>();
         queueSystem.WriteDependencies.Complete();
@@ -227,19 +236,10 @@ public partial class RadiationTriggerEventsSystem : SystemBase
     }
 }
 
-public struct EntityPair : System.IEquatable<EntityPair>
-{
-    public Entity Particle;
-    public Entity Zone;
-    public EntityPair(Entity particle, Entity zone) { Particle = particle; Zone = zone; }
-    public bool Equals(EntityPair other) => Particle == other.Particle && Zone == other.Zone;
-    public override int GetHashCode() => Particle.GetHashCode() ^ (Zone.GetHashCode() * 397);
-}
-
 [BurstCompile]
 public struct CollectTriggersJob : ITriggerEventsJob
 {
-    public NativeParallelHashSet<EntityPair>.ParallelWriter ActiveNow;
+    public NativeQueue<EntityPair>.ParallelWriter TriggerQueue;
     [ReadOnly] public ComponentLookup<ChargedParticle> EnergyLookup;
     [ReadOnly] public ComponentLookup<ParticleActive> ActiveParticleLookup;
 
@@ -252,9 +252,18 @@ public struct CollectTriggersJob : ITriggerEventsJob
         { particle = ev.EntityB; zone = ev.EntityA; }
         else return;
 
-        ActiveNow.Add(new EntityPair(particle, zone));
+        TriggerQueue.Enqueue(new EntityPair(particle, zone));
     }
 }
+public struct EntityPair : System.IEquatable<EntityPair>
+{
+    public Entity Particle;
+    public Entity Zone;
+    public EntityPair(Entity particle, Entity zone) { Particle = particle; Zone = zone; }
+    public bool Equals(EntityPair other) => Particle == other.Particle && Zone == other.Zone;
+    public override int GetHashCode() => Particle.GetHashCode() ^ (Zone.GetHashCode() * 397);
+}
+
 
 [BurstCompile]
 [UpdateInGroup(typeof(FixedStepSimulationSystemGroup))]

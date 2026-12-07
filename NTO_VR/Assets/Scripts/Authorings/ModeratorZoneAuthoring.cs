@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class ModeratorZoneAuthoring : MonoBehaviour
 {
-    [Tooltip("Коэффициент сопротивления, 1/с")]
     public float Drag = 2f;
 
     class Baker : Baker<ModeratorZoneAuthoring>

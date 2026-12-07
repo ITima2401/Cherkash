@@ -30,26 +30,30 @@ public class ObjectInspectorPanel : MonoBehaviour
     public TMP_Text DosimeterMaxDoseLabel;
     public TMP_Text DosimeterCurrentDoseLabel;
 
+    [Header("Actions")]
+    public Button DeleteButton; 
+
     [Header("Fissionable")]
     public GameObject FissionableRow; 
-
-    [Header("Actions")]
-    public Button DeleteButton; // Добавь кнопку "Delete" в UI
-
-    // Настройка порога
     public Slider FissionThresholdSlider;
     public TMP_Text FissionThresholdLabel;
-
-    // Настройка вторичного эмиттера (как в EmitterPanelController)
     public Slider FissionSpawnRateSlider;
     public TMP_Text FissionSpawnRateLabel;
     public Slider FissionSpeedSlider;
     public TMP_Text FissionSpeedLabel;
     public Button FissionApplyButton;
-
-    // Вывод текущей дозы
     public TMP_Text FissionCurrentDoseLabel;
 
+    [Header("Emitter")]
+    public GameObject EmitterRow;
+    public TMP_Dropdown EmitterModeDropdown; 
+    public Slider EmitterSpawnRateSlider;
+    public TMP_Text EmitterSpawnRateLabel;
+    public Slider EmitterSpeedSlider;
+    public TMP_Text EmitterSpeedLabel;
+    public Slider EmitterSpreadSlider;
+    public TMP_Text EmitterSpreadLabel;
+    public Button EmitterApplyButton;
     private Entity _target;
     private bool _suppressEvents;
 
@@ -68,7 +72,7 @@ public class ObjectInspectorPanel : MonoBehaviour
                         Type = CoreCommandType.DeleteEntity,
                         Target = _target
                     });
-                    Hide(); // Скрываем панель после удаления
+                    Hide(); 
                 }
             });
         }
@@ -94,7 +98,6 @@ public class ObjectInspectorPanel : MonoBehaviour
             UICommandBridge.Issue(new CoreCommand { Type = CoreCommandType.SetMagneticStrength, Target = _target, ValueA = v });
         });
 
-        // ----- Dosimeter -----
         DosimeterMaxDoseSlider.onValueChanged.AddListener(v =>
         {
             DosimeterMaxDoseLabel.text = $"{v:F0}";
@@ -102,7 +105,6 @@ public class ObjectInspectorPanel : MonoBehaviour
             UICommandBridge.Issue(new CoreCommand { Type = CoreCommandType.SetDosimeterMaxDose, Target = _target, ValueA = v });
         });
 
-        // ----- Fissionable (Порог) -----
         FissionThresholdSlider.onValueChanged.AddListener(v =>
         {
             FissionThresholdLabel.text = $"{v:F0}";
@@ -110,11 +112,9 @@ public class ObjectInspectorPanel : MonoBehaviour
             UICommandBridge.Issue(new CoreCommand { Type = CoreCommandType.SetFissionableThresholdDose, Target = _target, ValueA = v });
         });
 
-        // ----- Fissionable (Эмиттер) - только обновление лейблов -----
         FissionSpawnRateSlider.onValueChanged.AddListener(v => FissionSpawnRateLabel.text = $"{v:F0} /s");
         FissionSpeedSlider.onValueChanged.AddListener(v => FissionSpeedLabel.text = $"{v:F1}");
 
-        // ----- Fissionable (Эмиттер) - Apply -----
         FissionApplyButton.onClick.AddListener(() =>
         {
             if (_suppressEvents || _target == Entity.Null) return;
@@ -127,10 +127,33 @@ public class ObjectInspectorPanel : MonoBehaviour
                 Target = _target,
                 Vector = new float3(
                     FissionSpawnRateSlider.value,
-                    speed * 0.8f,  // MinSecondarySpeed
-                    speed * 1.2f), // MaxSecondarySpeed
+                    speed * 0.8f,  
+                    speed * 1.2f), 
             });
         });
+        EmitterSpawnRateSlider.onValueChanged.AddListener(v => EmitterSpawnRateLabel.text = $"{v:F0} /s");
+        EmitterSpeedSlider.onValueChanged.AddListener(v => EmitterSpeedLabel.text = $"{v:F1}");
+        EmitterSpreadSlider.onValueChanged.AddListener(v => EmitterSpreadLabel.text = $"{v:F0}°");
+
+        EmitterApplyButton.onClick.AddListener(() =>
+        {
+            if (_suppressEvents || _target == Entity.Null) return;
+
+            float speed = EmitterSpeedSlider.value;
+
+            UICommandBridge.Issue(new CoreCommand
+            {
+                Type = CoreCommandType.UpdateEmitter,
+                Target = _target,
+                IntParam = EmitterModeDropdown.value,
+                Vector = new float3(
+                    EmitterSpawnRateSlider.value,
+                    speed * 0.8f,
+                    speed * 1.2f),
+                ValueA = EmitterSpreadSlider.value * Mathf.Deg2Rad,
+            });
+        });
+
     }
 
     void Update()
@@ -158,8 +181,7 @@ public class ObjectInspectorPanel : MonoBehaviour
             var fis = em.GetComponentData<Fissionable>(_target);
             if (FissionCurrentDoseLabel != null)
             {
-                string state = fis.Activated != 0 ? " [ACTIVATED]" : "";
-                FissionCurrentDoseLabel.text = $"Dose: {fis.AccumulatedDose:F1} / {fis.ThresholdDose:F1}{state}";
+                FissionCurrentDoseLabel.text = $"Dose: \n {fis.AccumulatedDose:F1} / {fis.ThresholdDose:F1}";
             }
         }
     }
@@ -174,7 +196,6 @@ public class ObjectInspectorPanel : MonoBehaviour
         ScaleSlider.value = tr.Scale;
         ScaleLabel.text = $"{tr.Scale:F2}";
 
-        // Density / Moderator
         bool hasDensity = em.HasComponent<AttenuatingBarrier>(entity);
         bool hasMod = em.HasComponent<ModeratorZone>(entity);
         DensityRow.SetActive(hasDensity || hasMod);
@@ -193,7 +214,6 @@ public class ObjectInspectorPanel : MonoBehaviour
             TitleText.text = "Moderator Zone";
         }
 
-        // Magnet
         bool hasMagnet = em.HasComponent<MagneticField>(entity);
         MagnetRow.SetActive(hasMagnet);
         if (hasMagnet)
@@ -203,8 +223,6 @@ public class ObjectInspectorPanel : MonoBehaviour
             MagnetLabel.text = $"{s:F1}";
             TitleText.text = "Electromagnet";
         }
-
-        // Dosimeter
         bool hasDosimeter = em.HasComponent<Dosimeter>(entity);
         DosimeterRow.SetActive(hasDosimeter);
         if (hasDosimeter)
@@ -214,23 +232,18 @@ public class ObjectInspectorPanel : MonoBehaviour
             DosimeterMaxDoseLabel.text = $"{dos.MaxDose:F0}";
             TitleText.text = "Dosimeter";
         }
-
-        // Fissionable
         bool hasFissionable = em.HasComponent<Fissionable>(entity);
         FissionableRow.SetActive(hasFissionable);
         if (hasFissionable)
         {
             var fis = em.GetComponentData<Fissionable>(entity);
 
-            // Порог
             FissionThresholdSlider.value = fis.ThresholdDose;
             FissionThresholdLabel.text = $"{fis.ThresholdDose:F0}";
 
-            // Эмиттер
             FissionSpawnRateSlider.value = fis.SecondarySpawnRate;
             FissionSpawnRateLabel.text = $"{fis.SecondarySpawnRate:F0} /s";
 
-            // Восстанавливаем среднюю скорость для слайдера
             float avgSpeed = (fis.MinSecondarySpeed + fis.MaxSecondarySpeed) * 0.5f;
             FissionSpeedSlider.value = avgSpeed;
             FissionSpeedLabel.text = $"{avgSpeed:F1}";
@@ -238,12 +251,34 @@ public class ObjectInspectorPanel : MonoBehaviour
             TitleText.text = fis.Activated != 0 ? "Fissionable (ACTIVATED)" : "Fissionable";
         }
 
+        bool hasEmitter = em.HasComponent<ParticleEmitterData>(entity);
+        EmitterRow.SetActive(hasEmitter);
+        if (hasEmitter)
+        {
+            var emitter = em.GetComponentData<ParticleEmitterData>(entity);
+
+            EmitterModeDropdown.value = (int)emitter.Mode;
+
+            EmitterSpawnRateSlider.value = emitter.SpawnRate;
+            EmitterSpawnRateLabel.text = $"{emitter.SpawnRate:F0} /s";
+
+            float avgSpeed = (emitter.MinSpeed + emitter.MaxSpeed) * 0.5f;
+            EmitterSpeedSlider.value = avgSpeed;
+            EmitterSpeedLabel.text = $"{avgSpeed:F1}";
+
+            EmitterSpreadSlider.value = emitter.SpreadAngle * Mathf.Rad2Deg;
+            EmitterSpreadLabel.text = $"{EmitterSpreadSlider.value:F0}°";
+
+            TitleText.text = "Particle Emitter";
+        }
+
         bool hasOpaque = em.HasComponent<OpaqueBarrier>(entity);
         if (hasOpaque)
         {
             TitleText.text = "Opaque Barrier";
         }
-
+        if (!hasDensity && !hasMod && !hasMagnet && !hasDosimeter && !hasFissionable && !hasOpaque && !hasEmitter)
+            TitleText.text = "Scene Object";
         if (!hasDensity && !hasMod && !hasMagnet && !hasDosimeter && !hasFissionable)
             TitleText.text = "Scene Object";
 

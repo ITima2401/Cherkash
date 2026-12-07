@@ -10,11 +10,11 @@ public struct SpawnablePrefabs : IComponentData
     public Entity Moderator;
     public Entity Mirror;
     public Entity Fissionable;
+    public Entity Emitter;
 }
 
 public class SpawnablePrefabsAuthoring : MonoBehaviour
 {
-    [Header("Перетащи сюда префабы объектов")]
     public GameObject DosimeterPrefab;
     public GameObject OpaqueBarrierPrefab;
     public GameObject AttenuatingBarrierPrefab;
@@ -22,6 +22,7 @@ public class SpawnablePrefabsAuthoring : MonoBehaviour
     public GameObject ModeratorPrefab;
     public GameObject MirrorPrefab;
     public GameObject FissionablePrefab;
+    public GameObject EmitterPrefab;
 
     class Baker : Baker<SpawnablePrefabsAuthoring>
     {
@@ -37,6 +38,7 @@ public class SpawnablePrefabsAuthoring : MonoBehaviour
                 Moderator = a.ModeratorPrefab != null ? GetEntity(a.ModeratorPrefab, TransformUsageFlags.Dynamic) : Entity.Null,
                 Mirror = a.MirrorPrefab != null ? GetEntity(a.MirrorPrefab, TransformUsageFlags.Dynamic) : Entity.Null,
                 Fissionable = a.FissionablePrefab != null ? GetEntity(a.FissionablePrefab, TransformUsageFlags.Dynamic) : Entity.Null,
+                Emitter = a.EmitterPrefab != null ? GetEntity(a.EmitterPrefab, TransformUsageFlags.Dynamic) : Entity.Null,
             });
         }
     }
